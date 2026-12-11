@@ -29,6 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageReference Include="HoneyDrunk.Auth.AspNetCore" Version="0.6.2" />
 
     <PackageReference Include="HoneyDrunk.Kernel.Abstractions" Version="0.8.2" />
