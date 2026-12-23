@@ -27,6 +27,11 @@ public sealed class LogValueSanitizerTests
     [Theory]
     [InlineData("before\rafter", "beforeafter")]
     [InlineData("before\nafter", "beforeafter")]
+    [InlineData("before\vafter", "beforeafter")]
+    [InlineData("before\fafter", "beforeafter")]
+    [InlineData("before\u0085after", "beforeafter")]
+    [InlineData("before\u2028after", "beforeafter")]
+    [InlineData("before\u2029after", "beforeafter")]
     [InlineData("\r\n\r\nforged\tentry\r\n", "forged entry")]
     [InlineData("\r\n\t", " ")]
     public void Sanitize_WithLogDelimiters_ReturnsSingleLine(string value, string expected)

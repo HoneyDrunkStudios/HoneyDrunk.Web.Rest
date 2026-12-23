@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Strip Unicode line endings and vertical tabs before logging; preserve horizontal-tab replacement and cover warning and scope regressions.
+- Update Microsoft.AspNetCore.Mvc.Testing to 11.0.1 and Microsoft.CodeAnalysis.NetAnalyzers to 11.0.101.
 - Simplify log-value sanitization so every nonempty value follows the same CR/LF/tab replacement path, preserving correlation propagation and log contents.
 - Add regression coverage for isolated/repeated log delimiters and sanitization at both middleware logging sinks.
 - Update HoneyDrunk.Transport from 0.7.3 to 0.8.0 and Microsoft.CodeAnalysis.NetAnalyzers from 10.0.403 to 11.0.100 without changing public contracts or target frameworks.

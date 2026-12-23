@@ -61,7 +61,7 @@ public sealed class RequestLoggingScopeMiddlewareTests
             .BuildServiceProvider();
         DefaultHttpContext context = new() { RequestServices = services, TraceIdentifier = "request\nforged" };
         context.Request.Headers[options.Value.CorrelationIdHeaderName] = "header\r\nforged";
-        context.Request.Method = "POST\tmethod";
+        context.Request.Method = "POST\u2028\tmethod";
         context.Request.Path = "/path\r\nforged";
 
         await correlationMiddleware.InvokeAsync(context, correlationAccessor, operationAccessor);
