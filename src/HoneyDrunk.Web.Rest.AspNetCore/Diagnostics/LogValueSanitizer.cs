@@ -6,7 +6,7 @@ namespace HoneyDrunk.Web.Rest.AspNetCore.Diagnostics;
 internal static class LogValueSanitizer
 {
     /// <summary>
-    /// Removes carriage returns and line feeds, and replaces tabs with spaces,
+    /// Removes line endings and vertical tabs, and replaces horizontal tabs with spaces,
     /// to reduce the risk of forged multi-line log entries.
     /// </summary>
     /// <param name="value">The value to sanitize.</param>
@@ -19,8 +19,8 @@ internal static class LogValueSanitizer
         }
 
         return value
-            .Replace("\r", string.Empty, StringComparison.Ordinal)
-            .Replace("\n", string.Empty, StringComparison.Ordinal)
+            .ReplaceLineEndings(string.Empty)
+            .Replace("\v", string.Empty, StringComparison.Ordinal)
             .Replace("\t", " ", StringComparison.Ordinal);
     }
 }
